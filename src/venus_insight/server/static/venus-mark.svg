@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Venus Insight">
+  <defs><linearGradient id="venus-mark" x1="10" y1="10" x2="110" y2="110" gradientUnits="userSpaceOnUse"><stop stop-color="#7c3aed"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient></defs>
+  <circle cx="60" cy="60" r="29" fill="url(#venus-mark)"/>
+  <ellipse cx="60" cy="60" rx="49" ry="19" fill="none" stroke="#a78bfa" stroke-width="7" transform="rotate(-18 60 60)"/>
+  <circle cx="103" cy="39" r="6" fill="#38bdf8"/>
+  <path d="M48 48 60 78 74 48" fill="none" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

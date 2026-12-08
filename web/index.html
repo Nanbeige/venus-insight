@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("venus-insight-theme");
+          const preferLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+          const dark = saved ? saved !== "light" : !preferLight;
+          document.documentElement.classList.toggle("dark", dark);
+        } catch {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+    <script>
+      (() => {
+        const routes = ["/metrics", "/rollouts", "/timeline", "/fleet", "/logs"];
+        const raw = location.pathname || "/";
+        let basePath = "";
+        if (
+          raw.startsWith("/") &&
+          !raw.startsWith("//") &&
+          !raw.includes("//") &&
+          !raw.includes("\\") &&
+          !raw.includes("..")
+        ) {
+          const pathname = raw.length > 1 ? raw.replace(/\/+$/, "") : raw;
+          const route = routes.find((r) => pathname === r || pathname.endsWith(r));
+          const candidate = route ? pathname.slice(0, -route.length) : pathname === "/" ? "" : pathname;
+          if (!candidate || /^\/[A-Za-z0-9._~/-]*$/.test(candidate)) {
+            basePath = candidate.replace(/\/+$/, "");
+          }
+        }
+        window.__VENUS_BASE_PATH__ = basePath;
+        const baseEl = document.createElement("base");
+        baseEl.setAttribute("href", basePath ? `${basePath}/` : "/");
+        document.head.appendChild(baseEl);
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="./venus-mark.svg" />
+    <link rel="alternate icon" href="./favicon.ico" />
+    <title>Venus Insight</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>

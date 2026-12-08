@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+web/node_modules
+web/dist/
+*.sqlite3
+*.duckdb.wal
